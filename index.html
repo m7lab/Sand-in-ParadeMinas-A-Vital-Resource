@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Areia em Pará de Minas: Um Recurso Vital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A thematic, single-page scrolling application with a sticky navigation bar. The structure guides the user through a narrative journey: 1. Introduction (Hero), 2. The Sand Cycle (combining geology, uses, and local context), 3. Local Reality (focusing on quality and sources in Pará de Minas), and 4. Impact & Sustainability (addressing environmental challenges and solutions). This thematic flow was chosen over the report's academic structure to create a more engaging and intuitive user experience, making complex information accessible by grouping it into logical, story-driven sections. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Industrial sand consumption (Brazil vs. USA). Goal: Compare. Viz: Grouped Bar Chart (Chart.js). Interaction: Tooltips on hover. Justification: Ideal for direct comparison of categorical data between two groups.
+        - Report Info: Sand classification by granulometry. Goal: Inform/Organize. Viz: Interactive Cards (HTML/Tailwind). Interaction: None initially, but designed for future expansion. Justification: Visually separates complex data into digestible, clear segments.
+        - Report Info: Environmental impacts of sand mining. Goal: Inform. Viz: Icon-based grid (HTML/Tailwind). Interaction: Hover effects for emphasis. Justification: More scannable and visually appealing than a simple list, using icons for quick recognition.
+        - Report Info: Key navigation sections. Goal: Navigate. Viz: Sticky Nav Bar. Interaction: Smooth scroll on click, active state highlighting. Justification: Provides persistent, intuitive navigation for a single-page layout.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 500px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #A0522D;
+            border-bottom-color: #A0522D;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#inicio" class="text-xl font-bold text-stone-700">Areia PDM</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#ciclo" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">O Ciclo da Areia</a>
+                        <a href="#realidade" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Realidade Local</a>
+                        <a href="#impacto" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Impacto e Futuro</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="py-20 md:py-32 bg-stone-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-stone-800">A Areia em Pará de Minas</h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-stone-600">Uma análise interativa sobre o recurso mineral mais consumido no mundo e seu papel fundamental na geologia, economia e meio ambiente da nossa região.</p>
+            </div>
+        </section>
+
+        <section id="ciclo" class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-stone-800">O Ciclo da Areia</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-stone-600">Esta seção explora a jornada completa da areia, desde sua formação nas rochas até sua aplicação em nosso dia a dia. Aqui, você entenderá a geologia por trás do recurso, verá seus principais usos na indústria e na construção, e descobrirá como a geologia única de Pará de Minas molda a areia que encontramos localmente.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="prose prose-lg max-w-none text-stone-700">
+                        <h3 class="text-2xl font-semibold text-stone-800">Da Rocha ao Rio: A Origem Geológica</h3>
+                        <p>A areia é, essencialmente, um conjunto de pequenas partículas de rochas e minerais, com grãos que medem entre 0,06 mm e 2 mm. Sua composição mais comum é o quartzo (SiO2), um mineral extremamente resistente que sobrevive a longos processos de erosão e transporte pela água e pelo vento.</p>
+                        <p>Na região de Pará de Minas, a areia é formada principalmente pela desagregação de rochas locais, como as do Grupo Nova Lima e do Grupo Bambuí, além de gnaisses e granitos. Os rios, como o Rio Pará, são os principais agentes que transportam e depositam esses sedimentos, criando os depósitos de areia que são explorados economicamente. A geologia específica da nossa região define a cor, a forma dos grãos e a composição mineral da areia local.</p>
+                    </div>
+                    <div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h4 class="text-xl font-semibold text-center mb-4 text-stone-800">Classificação Granulométrica</h4>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+                                    <h5 class="font-bold text-stone-700">Areia Fina (0,06 - 0,25 mm)</h5>
+                                    <p class="text-sm text-stone-600">Ideal para rebocos, acabamentos e argamassas finas.</p>
+                                </div>
+                                <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+                                    <h5 class="font-bold text-stone-700">Areia Média (0,25 - 1,0 mm)</h5>
+                                    <p class="text-sm text-stone-600">Versátil, usada em concretos, argamassas e filtros de água.</p>
+                                </div>
+                                <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+                                    <h5 class="font-bold text-stone-700">Areia Grossa (1,0 - 2,0 mm)</h5>
+                                    <p class="text-sm text-stone-600">Utilizada em concretos estruturais, contrapisos e assentamento de blocos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-20">
+                    <h3 class="text-2xl font-semibold text-center text-stone-800 mb-2">Usos Industriais: Um Pilar da Economia</h3>
+                    <p class="text-center text-stone-600 mb-8 max-w-3xl mx-auto">A areia de sílica é matéria-prima para diversas indústrias. O gráfico abaixo compara o consumo percentual entre o Brasil e os EUA, destacando os setores de vidro e fundição como os maiores consumidores.</p>
+                    <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
+                        <div class="chart-container">
+                            <canvas id="industrialUsesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="realidade" class="py-16 md:py-24 bg-stone-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-stone-800">A Realidade Local: Pará de Minas</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-stone-600">Nesta seção, focamos na extração e na qualidade da areia em Pará de Minas e arredores. Abordamos os diferentes tipos de areia disponíveis, a importância de sua qualidade para a construção civil e um fenômeno crucial conhecido como "inchamento", que afeta diretamente a produção de concreto e argamassa.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-stone-800 mb-3">Fontes de Areia</h3>
+                        <p class="text-stone-600">A areia na região pode vir de três fontes principais: <strong class="font-semibold">areia lavada</strong>, extraída diretamente dos leitos de rios; <strong class="font-semibold">areia de cava</strong>, retirada de minas secas; e <strong class="font-semibold">areia de brita</strong> (ou usinada), um subproduto da trituração de rochas, considerada uma alternativa mais sustentável e de alta qualidade por não conter impurezas orgânicas.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-stone-800 mb-3">A Importância da Qualidade</h3>
+                        <p class="text-stone-600">A qualidade da areia é vital. Impurezas ou granulometria inadequada podem causar fissuras, baixa resistência e comprometer a durabilidade das construções. A norma brasileira (NBR 7211) estabelece padrões rigorosos para garantir a segurança e o bom acabamento das obras, sendo a análise granulométrica um ensaio fundamental.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-600">
+                        <h3 class="text-xl font-semibold text-stone-800 mb-3">O Fenômeno do Inchamento</h3>
+                        <p class="text-stone-600">A umidade faz com que o volume da areia aumente — um fenômeno chamado "inchamento". Com teores de umidade entre 4% e 7%, o volume pode aumentar em até 35%. Esse fator deve ser controlado com precisão nos canteiros de obras para não afetar a proporção correta na mistura do concreto, o que impactaria sua resistência final.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight text-stone-800">Impacto e Futuro Sustentável</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-stone-600">A extração de areia é essencial, mas gera desafios ambientais significativos. Aqui, exploramos os principais impactos negativos e as soluções que apontam para um futuro mais sustentável, como o uso de areia reciclada e a importância de uma regulamentação ambiental eficaz para proteger nossos ecossistemas.</p>
+                </div>
+                
+                <h3 class="text-2xl font-semibold text-center text-stone-800 mb-8">Principais Desafios Ambientais</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center p-6 bg-stone-50 rounded-xl hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-3 text-amber-700">⛰️</div>
+                        <h4 class="font-semibold text-lg text-stone-800">Assoreamento dos Rios</h4>
+                        <p class="text-sm text-stone-600 mt-1">A remoção da areia e da mata ciliar acelera o acúmulo de sedimentos nos rios, reduzindo sua profundidade e prejudicando a vida aquática.</p>
+                    </div>
+                    <div class="text-center p-6 bg-stone-50 rounded-xl hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-3 text-amber-700">💧</div>
+                        <h4 class="font-semibold text-lg text-stone-800">Poluição da Água e Solo</h4>
+                        <p class="text-sm text-stone-600 mt-1">O uso de maquinário pesado e o descarte inadequado de resíduos podem contaminar os recursos hídricos e o solo com óleos e graxas.</p>
+                    </div>
+                    <div class="text-center p-6 bg-stone-50 rounded-xl hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-3 text-amber-700">💨</div>
+                        <h4 class="font-semibold text-lg text-stone-800">Poluição do Ar e Ruído</h4>
+                        <p class="text-sm text-stone-600 mt-1">A atividade de extração e o tráfego de caminhões geram poeira e ruído constantes, afetando a qualidade de vida das comunidades próximas.</p>
+                    </div>
+                    <div class="text-center p-6 bg-stone-50 rounded-xl hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-3 text-amber-700">🌿</div>
+                        <h4 class="font-semibold text-lg text-stone-800">Degradação da Paisagem</h4>
+                        <p class="text-sm text-stone-600 mt-1">A mineração altera a topografia, remove a vegetação nativa e pode deixar áreas degradadas que necessitam de planos de recuperação.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                           <h3 class="text-2xl font-semibold text-stone-800">O Caminho Sustentável</h3>
+                           <p class="mt-4 text-stone-600">O futuro da construção civil depende de práticas mais sustentáveis. A produção de <strong class="font-semibold">areia a partir de rejeitos de mineração</strong> (como a da Vale em MG) ou da <strong class="font-semibold">britagem de rochas</strong> são alternativas promissoras. Elas não apenas reduzem a pressão sobre os ecossistemas fluviais, mas também oferecem um produto de alta pureza, livre de contaminantes orgânicos.</p>
+                           <p class="mt-4 text-stone-600">Para garantir um desenvolvimento equilibrado, é fundamental fortalecer o <strong class="font-semibold">licenciamento e a fiscalização ambiental</strong>, exigindo planos de recuperação para áreas degradadas (PRAD) e combatendo a extração ilegal. A conscientização e a adoção de novas tecnologias são essenciais para que a atividade mineradora continue a prosperar de forma responsável.</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <span class="text-8xl">♻️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-stone-800 text-stone-300">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>Aplicação interativa desenvolvida com base no relatório "A Areia em Pará de Minas e Região".</p>
+            <p class="mt-1">Este é um projeto de visualização de dados para fins educacionais.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const industrialUsesData = {
+                labels: ['Vidro', 'Fundição', 'Fraturamento Hidráulico', 'Construção', 'Abrasivos'],
+                datasets: [
+                    {
+                        label: 'Consumo no Brasil (2005)',
+                        data: [34, 39, 0, 9, 2],
+                        backgroundColor: 'rgba(160, 82, 45, 0.7)',
+                        borderColor: 'rgba(160, 82,45, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Consumo nos EUA (2007)',
+                        data: [35, 18, 14, 8, 3],
+                        backgroundColor: 'rgba(210, 180, 140, 0.7)',
+                        borderColor: 'rgba(210, 180, 140, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            };
+
+            const industrialUsesConfig = {
+                type: 'bar',
+                data: industrialUsesData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#4A4A4A',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Comparativo de Consumo de Areia Industrial (%)',
+                            color: '#333',
+                            font: {
+                                size: 18,
+                                weight: 'bold'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentual de Consumo (%)',
+                                color: '#4A4A4A'
+                            },
+                             ticks: { color: '#4A4A4A' }
+                        },
+                        x: {
+                             ticks: { color: '#4A4A4A' }
+                        }
+                    }
+                }
+            };
+
+            const industrialUsesChartCtx = document.getElementById('industrialUsesChart').getContext('2d');
+            new Chart(industrialUsesChartCtx, industrialUsesConfig);
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if(this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
